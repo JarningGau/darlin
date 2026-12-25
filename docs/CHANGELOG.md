@@ -9,6 +9,8 @@
 
 ### Changed
 
+- Update `darlin-core` to 1.1.1 and regenerate the Rosa and Tigre granulocyte allele banks with the corrected reference sequences.
+
 ### Removed
 
 ## [0.4.1] - 2026-06-02

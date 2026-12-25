@@ -8,6 +8,8 @@ This allele bank was generated from bulk RNA-seq libraries prepared for each of 
 
 ## Reproducing the Allele Bank
 
+The RA and TA banks were reannotated from denoised barcodes with `darlin-core` 1.1.1, which corrected the sequences after Rosa TS6 and Tigre TS9. The Col1a1 reference was unchanged, so the CA bank retains its 1.1.0 annotations. The notebook uses a read cutoff of 1 for RA and 2 for CA and TA.
+
 Preprocess raw FASTQ files into `allele_by_umis_table` outputs:
 
 ```bash
@@ -28,7 +30,7 @@ Generate the granulocyte allele bank:
 - **`observed_count`** — Total UMIs supporting this allele, summed across all samples.
 - **`sample_count`** — Number of samples the allele was observed.
 - **`sample_id`** — Comma-separated sample identifiers.
-- **`normalized_count`** — Proportion of total UMI.
+- **`normalized_count`** — Fraction of UMIs within the empty (`[]`) or non-empty allele group. Each group sums to 1.
 - **`smoothed_homoplasy`** — Model-smoothed estimate between 0 and 1 of the probability that the allele is homoplastic at its observed abundance. It uses both **`observed_count`** (UMI-count bins) and **`sample_count`** (whether the allele was seen in more than one sample); alleles in the same bin are assigned the same fitted homoplasy probability (See Methods part of original DARLIN paper).
 
 ### How to choose homoplasy cutoff
